@@ -36,7 +36,7 @@ public class Address {
     private String phone;
 
     @Column(name = "location", columnDefinition = "geometry not null")
-    private Object location;
+    private byte[] location;
 
     @Column(name = "last_update", nullable = false)
     private Instant lastUpdate;
