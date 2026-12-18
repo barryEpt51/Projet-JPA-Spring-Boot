@@ -1,0 +1,52 @@
+<persistence
+        xmlns="https://jakarta.ee/xml/ns/persistence"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+        https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+        version="3.2">
+    <persistence-unit name="TestJpaPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <!-- Schéma client -->
+        <class>org.example.entities.Country</class>
+        <class>org.example.entities.City</class>
+        <class>org.example.entities.Address</class>
+        <class>org.example.entities.Customer</class>
+
+        <!-- Schéma boutique -->
+        <class>org.example.entities.Store</class>
+        <class>org.example.entities.Staff</class>
+        <class>org.example.entities.Rental</class>
+        <class>org.example.entities.Payment</class>
+
+        <!-- Schéma stock -->
+        <class>org.example.entities.Actor</class>
+        <class>org.example.entities.Category</class>
+        <class>org.example.entities.Language</class>
+        <class>org.example.entities.Film</class>
+        <class>org.example.entities.FilmText</class>
+        <class>org.example.entities.FilmActor</class>
+        <class>org.example.entities.FilmActorId</class>
+        <class>org.example.entities.FilmCategory</class>
+        <class>org.example.entities.FilmCategoryId</class>
+        <class>org.example.entities.Inventory</class>
+
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Configuration MySQL (conteneur Docker mysql-jpa) -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/stock"/>
+            <property name="jakarta.persistence.jdbc.user"
+                      value="root"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="passer123"/>
+            <!-- none : pour ne touche pas à la base restaurée -->
+            <property name="jakarta.persistence.schema-generation.database.action"
+                      value="none"/>
+            <property name="eclipselink.logging.level" value="FINE"/>
+        </properties>
+    </persistence-unit>
+</persistence>
