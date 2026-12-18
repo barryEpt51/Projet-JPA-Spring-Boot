@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: DvdChaine
+  datasource:
+    # Nouvelle base dédiée : surtout pas stock / client / boutique (base restaurée de la Partie I)
+    url: jdbc:mysql://localhost:3306/dvd_chaine?createDatabaseIfNotExist=true
+    username: root
+    password: passer123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # create : Hibernate supprime puis recrée les tables à chaque démarrage (II-3)
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8081
